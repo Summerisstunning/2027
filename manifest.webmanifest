@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "May Summer be with you · 2027",
+  "short_name": "Summer 日历",
+  "lang": "zh-CN",
+  "description": "也愿它们在 2027 年陪你度过值得庆祝的烂漫四季。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e2e5e2",
+  "theme_color": "#e2e5e2",
+  "icons": [
+    {
+      "src": "icons/sun-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/sun-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/sun-mask.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

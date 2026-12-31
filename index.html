@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e2e5e2">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>May Summer be with you · 2027</title>
+<meta name="description" content="给你的一年。每天一张日历，长按存成手机壁纸。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="May Summer be with you · 2027">
+<meta property="og:description" content="给你的一年。每天一张日历，长按存成手机壁纸。">
+<meta property="og:url" content="https://summerisstunning.github.io/2027/">
+<meta property="og:image" content="https://summerisstunning.github.io/2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Summer 日历">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/sun-180.png">
+<link rel="icon" href="sun.svg">
+<link rel="stylesheet" href="paper.css?v=4">
+<script src="calendar.js" defer></script>
+<script src="read.js?v=4" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.7 3v4m8.6-4v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3.5h1m3 0h1"/></symbol>
+<symbol id="fave" viewBox="0 0 24 24"><path d="M12 20.8S2 14.7 2 8.9C2 3.6 8.2 1.5 12 6.4 15.8 1.5 22 3.6 22 8.9c0 5.8-10 11.9-10 11.9Z"/></symbol>
+<symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(15 12 12)"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.3 8.3h.2M12 12h.2m3.45 3.7h.2" stroke-width="2.6"/></g></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+<symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M12 2.5V15M7 10l5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+<symbol id="addIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 12h9M12 7.5v9"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9.2 9.2 0 0 1 16.4-3L21 9V4m0 5h-5M21 14a9.2 9.2 0 0 1-16.4 3L3 15v5m0-5h5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M20 17H6a2 2 0 0 0 0 4h14M4 19V5a2 2 0 0 1 2-2h14v14m-2 0v4M9 8h6"/></symbol>
+</svg>
+<main id="welcome" aria-label="日历封面">
+  <div class="folio">
+    <div class="layer back"></div><div class="layer"></div>
+    <article class="jacket">
+      <div class="hole" aria-hidden="true"></div>
+      <button id="another" aria-label="换一幅封面画" title="换一幅"><svg><use href="#swap"/></svg>换一幅</button>
+      <h1>2027</h1>
+      <button id="picture" aria-label="翻开日历">
+        <img id="art" alt="" fetchpriority="high">
+      </button>
+      <div class="letter">
+        <p class="hola"><span lang="es">Hola, amigo!</span></p>
+        <p>读过的书，听过的歌，<br>还有我写过的句子，此刻集结在了这里。</p>
+        <p>也愿它们在 2027 年陪你度过<br>值得庆祝的烂漫四季。</p>
+        <div class="signature" lang="en">May <em>Summer</em> be with you</div>
+      </div>
+    </article>
+  </div>
+  <div class="open-actions">
+    <button class="primary" id="enter">翻开日历<svg><use href="#arrow"/></svg></button>
+    <button id="addHome" aria-haspopup="dialog"><svg><use href="#addIcon"/></svg>添加到主屏幕</button>
+  </div>
+</main>
+<main class="reader" id="reader" hidden>
+  <header class="mast">
+    <button id="pick" aria-haspopup="dialog"><svg><use href="#calendar"/></svg>选日期</button>
+    <button id="shuffle"><svg><use href="#dice"/></svg>随手翻</button>
+    <button id="favs" aria-haspopup="dialog"><svg><use href="#fave"/></svg>我的喜欢</button>
+  </header>
+  <div class="folio">
+    <div class="layer back"></div><div class="layer"></div>
+    <article id="page" aria-live="polite" aria-atomic="true">
+      <div class="crop" id="paper">
+        <img id="print" draggable="false" decoding="async" alt="2027 日历">
+        <p id="loading" hidden>正在翻页…</p>
+        <button id="retry" hidden>加载失败，轻点重试</button>
+      </div>
+      <div class="hole" aria-hidden="true"></div>
+      <button id="like" aria-label="喜欢这一天" aria-pressed="false"><svg><use href="#fave"/></svg></button>
+    </article>
+  </div>
+  <nav class="turn" aria-label="翻页与保存">
+    <button class="circle" id="prev" aria-label="前一天"><svg><use href="#undo"/></svg></button>
+    <button class="primary" id="save" aria-haspopup="dialog"><svg><use href="#downloadIcon"/></svg>保存壁纸</button>
+    <button class="circle" id="next" aria-label="后一天"><svg><use href="#redo"/></svg></button>
+  </nav>
+  <div class="post"><button id="toCover" aria-label="回到封面"><svg><use href="#book"/></svg>封面</button><button id="backToday">回到今天</button><span id="hint">左右滑动翻页</span></div>
+</main>
+<section id="overlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <header><h1 id="sheetTitle">2027</h1><button class="icon" data-close aria-label="关闭"><svg><use href="#close"/></svg></button></header>
+    <div id="chooseView" hidden>
+     <div class="monthBar"><button class="icon" id="beforeMonth" aria-label="上个月"><svg><use href="#undo"/></svg></button><button id="monthChoice" aria-expanded="false"></button><button class="icon" id="afterMonth" aria-label="下个月"><svg><use href="#redo"/></svg></button></div>
+     <div id="monthGrid" hidden></div>
+     <div id="weekGrid"><div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div id="dates"></div></div>
+     <form id="numberForm"><label for="num">按纸质日历页码找</label><div class="number"><span>Nº</span><input id="num" placeholder="1–365" inputmode="numeric" enterkeyhint="go" autocomplete="off" maxlength="3" required pattern="[0-9]{1,3}"></div><button id="go" class="pill">翻到</button></form>
+    </div>
+    <div id="collection" hidden></div>
+    <div id="homeView" hidden>
+      <div class="app-label"><img alt="" src="icons/sun-180.png" width="56" height="56"><div><strong>Summer 日历</strong><span>以后，点这枚图标就能翻到当天。</span></div></div>
+      <div id="fromWechat" hidden>先点微信右上角的「···」，选择「在浏览器打开」。也可以复制下方的首页链接，粘贴到<span id="destination"></span> 里。</div>
+      <div id="fromDesktop" hidden><img alt="日历首页二维码" id="mobileQr" width="144" height="144"><span>用手机相机扫码，打开日历首页</span></div>
+      <div id="iosHelp">
+        <h2>iPhone 或 iPad · Safari</h2>
+        <ol><li>点「共享」，再选「添加到主屏幕」。</li><li>如果有「作为网页 App 打开」，请打开它，再点「添加」。</li></ol>
+      </div>
+      <div id="androidHelp">
+        <h2>安卓手机 · Chrome</h2>
+        <ol><li>点右上角「⋮」，选「安装并创建快捷方式」或「添加到主屏幕」。</li><li>点「安装」或「创建快捷方式」，按提示确认。</li></ol>
+      </div>
+      <button id="install" class="primary" hidden>安装日历</button>
+      <button id="copyHome">复制日历首页链接</button>
+      <input id="rootLink" readonly aria-label="日历首页链接" hidden>
+    </div>
+    <div id="downloadView" hidden>
+      <img id="poster" alt="当天的手机壁纸" draggable="false">
+      <div class="saveTip" id="saveTip"></div>
+      <a id="download" class="primary" download>下载原图</a>
+    </div>
+  </div>
+</section>
+<p role="status" class="toast" id="toast" hidden></p>
+<noscript>请在浏览器里允许 JavaScript 后打开日历。</noscript>
+</body></html>
